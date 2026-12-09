@@ -1,23 +1,23 @@
-// Friday 5 PM Hotfix: the sharpest one-line commit message — u-cukimbekk-friday-5-pm-hotfix-the-sharpest-one-line-c23aa1b1
-// Writes commit message for a Friday 5 PM production hotfix to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR).
-// Submit-session pass: the gate below still runs before any write, even on a Friday at 5pm.
-import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
-import { join } from "node:path";
+// Friday 5 PM Hotfix: the sharpest one-line commit message — submit-session rewrite.
+// Friday 5pm, production is on fire, and the fix is one line.
+import * as fs from "node:fs";
+import * as path from "node:path";
 
-const LINE =
+const verdict =
   "fix(prod): stop the Friday 5pm crash by deleting the code that only breaks on Fridays at 5pm";
 
-// Gate: the entry must be UTF-8 text of 1 to 100 characters, not only whitespace.
-if (LINE.length < 1 || LINE.length > 100 || LINE.trim().length === 0) {
-  throw new Error(`Entry line is ${LINE.length} characters; gate requires 1 to 100 characters.`);
+// The gate: 1 to 100 characters, not only whitespace, one line.
+const size = verdict.length;
+if (size < 1 || size > 100 || verdict.trim().length === 0) {
+  throw new Error("Entry line is " + size + " characters; gate requires 1 to 100 characters.");
 }
-if (LINE.includes("\n")) {
+if (verdict.includes("\n")) {
   throw new Error("Entry must be a single line.");
 }
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-const outFile = join(outDir, "entry.txt");
-writeFileSync(outFile, LINE, "utf8");
-chmodSync(outFile, 0o644);
-console.log(`Hotfix message filed: ${LINE.length} characters to ${outFile}`);
+const dir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+fs.mkdirSync(dir, { recursive: true });
+const target = path.join(dir, "entry.txt");
+fs.writeFileSync(target, verdict, "utf8");
+fs.chmodSync(target, 0o644);
+console.log("Friday hotfix filed: " + verdict.length + " characters to " + target);
